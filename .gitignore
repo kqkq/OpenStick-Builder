@@ -3,6 +3,7 @@
 *.zip
 *.mbn
 *.tgz
+dtbs/*.dtb
 build
 dist
 files

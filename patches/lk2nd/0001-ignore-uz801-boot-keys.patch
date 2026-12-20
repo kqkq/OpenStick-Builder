@@ -1,0 +1,55 @@
+diff --git a/lk2nd/device/dts/msm8916/msm8916-512mb-mtp.dts b/lk2nd/device/dts/msm8916/msm8916-512mb-mtp.dts
+index 32a32868..d8c3d4b8 100644
+--- a/lk2nd/device/dts/msm8916/msm8916-512mb-mtp.dts
++++ b/lk2nd/device/dts/msm8916/msm8916-512mb-mtp.dts
+@@ -88,12 +88,5 @@
+ 
+ 		lk2nd,dtb-files = "msm8916-yiming-uz801v3";
+ 
+-		gpio-keys {
+-			compatible = "gpio-keys";
+-			reset {
+-				lk2nd,code = <KEY_HOME>;
+-				gpios = <&tlmm 23 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+-			};
+-		};
+ 	};
+ };
+diff --git a/lk2nd/device/keys.c b/lk2nd/device/keys.c
+index bae0a494..b34de0d2 100644
+--- a/lk2nd/device/keys.c
++++ b/lk2nd/device/keys.c
+@@ -35,6 +35,10 @@ static bool target_powerkey(void)
+ 
+ bool lk2nd_keys_pressed(uint32_t keycode)
+ {
++#if LK1ST_IGNORE_KEYS
++	(void)keycode;
++	return false;
++#else
+ 	bool found = false;
+ 	int i;
+ 
+@@ -63,6 +67,7 @@ bool lk2nd_keys_pressed(uint32_t keycode)
+ 		default:
+ 			return false;
+ 	}
++#endif
+ }
+ 
+ static const uint16_t published_keys[] = {
+diff --git a/lk2nd/project/lk1st.mk b/lk2nd/project/lk1st.mk
+index 2627af2b..f36e3563 100644
+--- a/lk2nd/project/lk1st.mk
++++ b/lk2nd/project/lk1st.mk
+@@ -2,6 +2,10 @@
+ LK2ND_PROJECT := lk1st
+ include lk2nd/project/base.mk
+ 
++ifeq ($(LK1ST_IGNORE_KEYS),1)
++DEFINES += LK1ST_IGNORE_KEYS=1
++endif
++
+ # The device module is useless on lk1st if no DTB is bundled
+ ifneq ($(LK2ND_BUNDLE_DTB),)
+ MODULES += lk2nd/device

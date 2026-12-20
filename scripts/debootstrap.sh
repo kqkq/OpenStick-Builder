@@ -61,8 +61,13 @@ wget -O - http://mirror.postmarketos.org/postmarketos/v24.06/aarch64/linux-postm
 mkdir -p ${CHROOT}/boot/extlinux
 cp configs/extlinux.conf ${CHROOT}/boot/extlinux
 
-# copy custom dtb's
-cp dtbs/* ${CHROOT}/boot/dtbs/qcom
+# compile custom device trees
+mkdir -p "${CHROOT}/boot/dtbs/qcom"
+for DTS in dtbs/*.dts; do
+    [ -f "${DTS}" ] || continue
+    DTB="${CHROOT}/boot/dtbs/qcom/$(basename "${DTS%.dts}").dtb"
+    dtc -I dts -O dtb -o "${DTB}" "${DTS}"
+done
 
 # create missing directory
 mkdir -p ${CHROOT}/lib/firmware/msm-firmware-loader
