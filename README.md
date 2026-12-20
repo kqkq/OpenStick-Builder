@@ -42,6 +42,8 @@ This has been tested to work on **Ubuntu 22.04**
   sudo scripts/debootstrap.sh
   ```
 
+  Custom device trees in `dtbs/*.dts` are compiled during this step and installed under `/boot/dtbs/qcom`.
+
 - build gadget-tools
   ```shell
   sudo scripts/build_gt.sh
