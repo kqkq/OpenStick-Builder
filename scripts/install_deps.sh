@@ -14,6 +14,7 @@ apt install -y \
     g++-aarch64-linux-gnu \
     gcc-aarch64-linux-gnu \
     gcc-arm-none-eabi \
+    gnupg \
     libtool \
     make \
     pkg-config \

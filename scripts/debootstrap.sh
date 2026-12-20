@@ -6,8 +6,35 @@ HOST_NAME=${HOST_NAME=openstick-debian}
 
 rm -rf ${CHROOT}
 
+DEBIAN_KEYRING_DIR=$(mktemp -d)
+trap 'rm -rf "$DEBIAN_KEYRING_DIR"' 0
+mkdir -m 700 "${DEBIAN_KEYRING_DIR}/gnupg"
+gpg --homedir "${DEBIAN_KEYRING_DIR}/gnupg" --batch --import \
+    /usr/share/keyrings/debian-archive-keyring.gpg
+
+add_debian_archive_key() {
+    KEY_NAME=$1
+    EXPECTED_FINGERPRINT=$2
+    KEY_FILE="${DEBIAN_KEYRING_DIR}/${KEY_NAME}.asc"
+
+    wget -q "https://ftp-master.debian.org/keys/${KEY_NAME}.asc" -O "${KEY_FILE}"
+    ACTUAL_FINGERPRINT=$(gpg --show-keys --with-colons "${KEY_FILE}" \
+        | awk -F: '$1 == "fpr" { print $10; exit }')
+    if [ "${ACTUAL_FINGERPRINT}" != "${EXPECTED_FINGERPRINT}" ]; then
+        echo "Unexpected fingerprint for Debian key ${KEY_NAME}" >&2
+        exit 1
+    fi
+
+    gpg --homedir "${DEBIAN_KEYRING_DIR}/gnupg" --batch --import "${KEY_FILE}"
+}
+
+add_debian_archive_key archive-key-13 04B54C3CDCA79751B16BC6B5225629DF75B188BD
+add_debian_archive_key release-13 41587F7DB8C774BCCF131416762F67A0B2C39DE4
+gpg --homedir "${DEBIAN_KEYRING_DIR}/gnupg" --batch --export \
+    > "${DEBIAN_KEYRING_DIR}/debian-archive-keyring.gpg"
+
 debootstrap --foreign --arch arm64 \
-    --keyring /usr/share/keyrings/debian-archive-keyring.gpg ${RELEASE} ${CHROOT}
+    --keyring "${DEBIAN_KEYRING_DIR}/debian-archive-keyring.gpg" ${RELEASE} ${CHROOT}
 
 cp $(which qemu-aarch64-static) ${CHROOT}/usr/bin
 
