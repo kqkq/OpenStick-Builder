@@ -8,7 +8,7 @@ This builder uses the precompiled [kernel](https://pkgs.postmarketos.org/package
 
 ## Build Instructions
 ### Build locally
-This has been tested to work on **Ubuntu 22.04**
+The build environment is **Ubuntu 24.04**
 - clone
   ```shell
   git clone --recurse-submodules https://github.com/kinsamanka/OpenStick-Builder.git

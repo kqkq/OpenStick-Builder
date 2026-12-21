@@ -17,6 +17,7 @@ apt install -qqy --no-install-recommends \
     dnsmasq-base \
     hostapd \
     iptables \
+    libconfig11 \
     locales \
     modemmanager \
     netcat-traditional \

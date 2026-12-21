@@ -9,3 +9,4 @@ dist
 files
 mnt
 rootfs
+.DS_Store
