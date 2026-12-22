@@ -3133,7 +3133,7 @@
 
 	usb-otg-hack {
 		compatible = "linux,extcon-usb-gpio";
-		id-gpios = <&tlmm 0x6e 0x01>;
+		id-gpios = <&tlmm 0x6e 0x00>;
 		pinctrl-names = "default";
 		pinctrl-0 = <0x9f>;
 		phandle = <0x8e>;
