@@ -40,6 +40,14 @@ cp $(which qemu-aarch64-static) ${CHROOT}/usr/bin
 
 chroot ${CHROOT} qemu-aarch64-static /bin/bash /debootstrap/debootstrap --second-stage
 
+WPASUPPLICANT_DEB=wpasupplicant_2.10-12+deb12u3_arm64.deb
+WPASUPPLICANT_SHA256=1902b606e0d895f689591a2c05e0ae3d98ee267f3dd38432762322baaef0d707
+wget -q "https://deb.debian.org/debian/pool/main/w/wpa/${WPASUPPLICANT_DEB}" \
+    -O "${DEBIAN_KEYRING_DIR}/${WPASUPPLICANT_DEB}"
+printf '%s  %s\n' "${WPASUPPLICANT_SHA256}" \
+    "${DEBIAN_KEYRING_DIR}/${WPASUPPLICANT_DEB}" | sha256sum --check
+cp "${DEBIAN_KEYRING_DIR}/${WPASUPPLICANT_DEB}" "${CHROOT}/tmp/"
+
 cat << EOF > ${CHROOT}/etc/apt/sources.list
 deb http://deb.debian.org/debian ${RELEASE} main contrib non-free-firmware
 deb http://deb.debian.org/debian-security/ ${RELEASE}-security main contrib non-free-firmware

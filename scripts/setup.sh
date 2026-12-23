@@ -31,6 +31,10 @@ apt install -qqy --no-install-recommends \
     tzdata \
     wireguard-tools \
     wpasupplicant
+apt install -qqy --allow-downgrades \
+    /tmp/wpasupplicant_2.10-12+deb12u3_arm64.deb
+apt-mark hold wpasupplicant
+rm -f /tmp/wpasupplicant_2.10-12+deb12u3_arm64.deb
 apt clean
 rm -rf /var/lib/apt/lists/*
 
