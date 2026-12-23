@@ -1,0 +1,17 @@
+[Unit]
+Description=Network address translation for the Wi-Fi hotspot
+After=network-pre.target
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/iptables -w -t nat -A POSTROUTING -s 192.168.4.0/24 ! -o wlan0 -j MASQUERADE
+ExecStart=/usr/sbin/iptables -w -A FORWARD -i wlan0 -s 192.168.4.0/24 -j ACCEPT
+ExecStart=/usr/sbin/iptables -w -A FORWARD -o wlan0 -d 192.168.4.0/24 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ExecStop=/usr/sbin/iptables -w -D FORWARD -o wlan0 -d 192.168.4.0/24 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+ExecStop=/usr/sbin/iptables -w -D FORWARD -i wlan0 -s 192.168.4.0/24 -j ACCEPT
+ExecStop=/usr/sbin/iptables -w -t nat -D POSTROUTING -s 192.168.4.0/24 ! -o wlan0 -j MASQUERADE
+
+[Install]
+WantedBy=multi-user.target

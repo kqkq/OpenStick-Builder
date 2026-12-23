@@ -132,13 +132,18 @@ Edit [`scripts/setup.sh`](scripts/setup.sh) to add/remove packages. Note that th
 ## Post-Install
 - Network configuration
   
-  | wlan0 | |
+  | wlan0 (Wi-Fi AP) | |
   | ----- | ---- |
   | ssid | Openstick |
   | password | openstick |
   | ip addr | 192.168.4.1 |
 
-  | usb0 | |
+  The Wi-Fi AP is managed by `hostapd`; NetworkManager leaves `wlan0` unmanaged
+  to avoid the WPA key setup failure in its `wpa_supplicant` AP backend.
+  `systemd-networkd`, dnsmasq, and iptables provide the AP address, DHCP, and
+  shared uplink.
+
+  | usb0 (USB NCM) | |
   | ----- | ---- |
   | ip addr | 192.168.5.1 |
 

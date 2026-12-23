@@ -1,0 +1,13 @@
+[Unit]
+Description=dnsmasq DHCP/DNS for the Wi-Fi hotspot
+After=systemd-networkd.service
+Wants=systemd-networkd.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/dnsmasq --no-daemon --conf-file=/etc/dnsmasq.d/hotspot.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

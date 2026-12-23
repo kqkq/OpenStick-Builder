@@ -76,13 +76,28 @@ cp configs/*.nmconnection ${CHROOT}/etc/NetworkManager/system-connections
 chmod 0600 ${CHROOT}/etc/NetworkManager/system-connections/*
 sed -i '/\[main\]/a dns=dnsmasq' ${CHROOT}/etc/NetworkManager/NetworkManager.conf
 
+# setup Wi-Fi hotspot (hostapd instead of NetworkManager's wpa_supplicant AP mode)
+mkdir -p ${CHROOT}/etc/NetworkManager/conf.d
+cp configs/NetworkManager/conf.d/* ${CHROOT}/etc/NetworkManager/conf.d
+mkdir -p ${CHROOT}/etc/default ${CHROOT}/etc/hostapd ${CHROOT}/etc/dnsmasq.d
+mkdir -p ${CHROOT}/etc/systemd/network ${CHROOT}/etc/sysctl.d
+cp configs/default/hostapd ${CHROOT}/etc/default/hostapd
+cp configs/hostapd/* ${CHROOT}/etc/hostapd
+cp configs/dnsmasq/* ${CHROOT}/etc/dnsmasq.d
+cp configs/systemd/network/* ${CHROOT}/etc/systemd/network
+cp configs/sysctl.d/* ${CHROOT}/etc/sysctl.d
+
+# enable hotspot services and networkd in the image
+systemctl --root="${CHROOT}" enable systemd-networkd.service hostapd.service \
+    dnsmasq-hotspot.service hotspot-nat.service
+
 # enable autoconnect for usb0
 cat << EOF > ${CHROOT}/etc/udev/rules.d/99-nm-usb0.rules
 SUBSYSTEM=="net", ACTION=="add|change|move", ENV{DEVTYPE}=="gadget", ENV{NM_UNMANAGED}="0"
 EOF
 
 # install kernel
-wget -O - http://mirror.postmarketos.org/postmarketos/v24.06/aarch64/linux-postmarketos-qcom-msm8916-6.6-r5.apk \
+wget -O - https://mirror.nura.eco/postmarketos/v26.12/aarch64/linux-postmarketos-qcom-msm8916-6.12.1-r7.apk \
     | tar xkzf - -C ${CHROOT} --exclude=.PKGINFO --exclude=.SIGN* 2>/dev/null
 
 mkdir -p ${CHROOT}/boot/extlinux
