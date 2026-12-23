@@ -3044,40 +3044,46 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <0x9e>;
 
-		red {
+		battery-green {
 			gpios = <&tlmm 0x72 0x00>;
-			color = <0x01>;
-			default-state = "off";
-		};
-
-		red-sec {
-			gpios = <&tlmm 0x73 0x00>;
 			color = <0x02>;
-			default-state = "on";
+			default-state = "off";
+			function = "battery";
 		};
 
-		green {
+		battery-red {
+			gpios = <&tlmm 0x73 0x00>;
+			color = <0x01>;
+			default-state = "on";
+			function = "battery";
+		};
+
+		wwan-green {
 			gpios = <&tlmm 0x1f 0x00>;
 			color = <0x02>;
 			default-state = "off";
+			function = "wan";
 		};
 
-		green-sec {
+		wwan-red {
 			gpios = <&tlmm 0x09 0x00>;
+			color = <0x01>;
+			default-state = "off";
+			function = "wan";
+		};
+
+		wifi-green {
+			gpios = <&tlmm 0x07 0x00>;
 			color = <0x02>;
 			default-state = "off";
+			function = "wlan";
 		};
 
-		blue {
-			gpios = <&tlmm 0x07 0x00>;
-			color = <0x03>;
-			default-state = "off";
-		};
-
-		blue-sec {
+		wifi-red {
 			gpios = <&tlmm 0x06 0x00>;
-			color = <0x03>;
+			color = <0x01>;
 			default-state = "off";
+			function = "wlan";
 		};
 
 		sim1-switch {
