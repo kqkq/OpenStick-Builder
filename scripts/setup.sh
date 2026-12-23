@@ -15,7 +15,7 @@ apt autoremove -qqy
 apt install -qqy --no-install-recommends \
     bridge-utils \
     dnsmasq-base \
-    hostapd \
+    iwd \
     iptables \
     libconfig11 \
     locales \
@@ -23,6 +23,7 @@ apt install -qqy --no-install-recommends \
     netcat-traditional \
     net-tools \
     network-manager \
+    network-manager-iwd \
     openssh-server \
     qrtr-tools \
     rmtfs \
@@ -30,11 +31,7 @@ apt install -qqy --no-install-recommends \
     systemd-timesyncd \
     tzdata \
     wireguard-tools \
-    wpasupplicant
-apt install -qqy --allow-downgrades \
-    /tmp/wpasupplicant_2.10-12+deb12u3_arm64.deb
-apt-mark hold wpasupplicant
-rm -f /tmp/wpasupplicant_2.10-12+deb12u3_arm64.deb
+    wireless-regdb
 apt clean
 rm -rf /var/lib/apt/lists/*
 

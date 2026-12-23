@@ -138,8 +138,8 @@ Edit [`scripts/setup.sh`](scripts/setup.sh) to add/remove packages. Note that th
   | password | openstick |
   | ip addr | 192.168.4.1 |
 
-  The image uses Debian 12's `wpasupplicant` 2.10-12+deb12u3 to avoid the
-  Trixie AP-mode key setup failure; the package is held to prevent upgrades.
+  NetworkManager uses the iwd backend (`iwd` + `network-manager-iwd`) for AP
+  mode instead of Trixie's `wpa_supplicant`.
 
   | usb0 | |
   | ----- | ---- |
