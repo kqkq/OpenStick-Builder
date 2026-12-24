@@ -3086,22 +3086,22 @@
 			function = "wlan";
 		};
 
-		sim1-switch {
+		esim1-switch {
 			gpios = <&tlmm 0x16 0x00>;
-			label = "sim1_switch_gpio";
+			label = "esim1_switch_gpio";
 			default-state = "off";
 		};
 
-		sim2-switch {
+		esim2-switch {
 			gpios = <&tlmm 0x17 0x00>;
-			label = "sim2_switch_gpio";
-			default-state = "on";
+			label = "esim2_switch_gpio";
+			default-state = "off";
 		};
 
 		sim3-switch {
 			gpios = <&tlmm 0x01 0x00>;
 			label = "sim3_switch_gpio";
-			default-state = "off";
+			default-state = "on";
 		};
 	};
 

@@ -18,6 +18,7 @@ apt install -qqy --no-install-recommends \
     iwd \
     iptables \
     libconfig11 \
+    libqmi-utils \
     locales \
     modemmanager \
     netcat-traditional \

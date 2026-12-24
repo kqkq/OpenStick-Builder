@@ -68,8 +68,11 @@ sed -i "/localhost/ s/$/ ${HOST_NAME}/" ${CHROOT}/etc/hosts
 
 # setup systemd services
 cp -a configs/system/* ${CHROOT}/etc/systemd/system
+ln -sfn ../openstick-led-status.service \
+    ${CHROOT}/etc/systemd/system/multi-user.target.wants/openstick-led-status.service
 
 cp -a scripts/msm-firmware-loader.sh ${CHROOT}/usr/sbin
+cp -a scripts/openstick-led-status.sh ${CHROOT}/usr/sbin
 
 # setup NetworkManager
 cp configs/*.nmconnection ${CHROOT}/etc/NetworkManager/system-connections

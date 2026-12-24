@@ -10,3 +10,5 @@ files
 mnt
 rootfs
 .DS_Store
+dtbs/**
+!dtbs/**/msm8916*.dts
